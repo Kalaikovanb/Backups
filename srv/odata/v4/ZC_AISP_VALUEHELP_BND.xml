@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ZC_AISP_VALUEHELP_BND" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="ZC_AISP_COMPANYCODE_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_COMPANYCODE_VH"/>
+        <EntitySet Name="ZC_AISP_CURRENCY_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_CURRENCY_VH"/>
+        <EntitySet Name="ZC_AISP_INCOTERMS_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_INCOTERMS_VH"/>
+        <EntitySet Name="ZC_AISP_MATERIALDETAILS_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_MATERIALDETAILS_VH"/>
+        <EntitySet Name="ZC_AISP_MATERIALGROUP_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_MATERIALGROUP_VH"/>
+        <EntitySet Name="ZC_AISP_PAYMENTTERMS_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PAYMENTTERMS_VH"/>
+        <EntitySet Name="ZC_AISP_PLANT_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PLANT_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_ACCOUNTASNMT_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_ACCOUNTASNMT_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_COMPANYCODE_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_COMPANYCODE_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_CURRENCY_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_CURRENCY_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_DOCUMENTTYPE_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_DOCUMENTTYPE_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_MATERIAL_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_MATERIAL_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_PLANT_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_PLANT_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_PURCHASEGROUP_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_PURCHASEGROUP_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_PURCHASEORG_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_PURCHASEORG_VH"/>
+        <EntitySet Name="ZC_AISP_PRA_STORAGELOCATION_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PRA_STORAGELOCATION_VH"/>
+        <EntitySet Name="ZC_AISP_PURCHASEGROUP_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PURCHASEGROUP_VH"/>
+        <EntitySet Name="ZC_AISP_PURCHASEORG_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_PURCHASEORG_VH"/>
+        <EntitySet Name="ZC_AISP_VENDORDETAILS_VH" EntityType="ZC_AISP_VALUEHELP_BND.ZC_AISP_VENDORDETAILS_VH"/>
+        <EntitySet Name="SAP__Currencies" EntityType="ZC_AISP_VALUEHELP_BND.SAP__Currencies"/>
+        <EntitySet Name="SAP__UnitsOfMeasure" EntityType="ZC_AISP_VALUEHELP_BND.SAP__UnitsOfMeasure"/>
+      </EntityContainer>
+      <EntityType Name="ZC_AISP_COMPANYCODE_VH">
+        <Key>
+          <PropertyRef Name="CompanyCode"/>
+        </Key>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="25"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_CURRENCY_VH">
+        <Key>
+          <PropertyRef Name="Waers"/>
+        </Key>
+        <Property Name="Waers" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="Ltext" Type="Edm.String" MaxLength="40"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_INCOTERMS_VH">
+        <Key>
+          <PropertyRef Name="Inco1"/>
+        </Key>
+        <Property Name="Inco1" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Bezei" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_MATERIALDETAILS_VH">
+        <Key>
+          <PropertyRef Name="Matnr"/>
+        </Key>
+        <Property Name="Matnr" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="Maktx" Type="Edm.String" MaxLength="40"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="UnitOfMeasure" Type="Edm.String" MaxLength="6"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_MATERIALGROUP_VH">
+        <Key>
+          <PropertyRef Name="Matkl"/>
+        </Key>
+        <Property Name="Matkl" Type="Edm.String" MaxLength="9" Nullable="false"/>
+        <Property Name="Wgbez" Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PAYMENTTERMS_VH">
+        <Key>
+          <PropertyRef Name="Zterm"/>
+        </Key>
+        <Property Name="Zterm" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Vtext" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PLANT_VH">
+        <Key>
+          <PropertyRef Name="Werks"/>
+        </Key>
+        <Property Name="Werks" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Name1" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_ACCOUNTASNMT_VH">
+        <Key>
+          <PropertyRef Name="AccountAssignment"/>
+        </Key>
+        <Property Name="AccountAssignment" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="AccountAssignmentDescription" Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_COMPANYCODE_VH">
+        <Key>
+          <PropertyRef Name="CompanyCode"/>
+        </Key>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCodeDescripton" Type="Edm.String" MaxLength="25"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_CURRENCY_VH">
+        <Key>
+          <PropertyRef Name="Currency"/>
+        </Key>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="CurrencyDescription" Type="Edm.String" MaxLength="40"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_DOCUMENTTYPE_VH">
+        <Key>
+          <PropertyRef Name="DocumentType"/>
+        </Key>
+        <Property Name="DocumentType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="DocumentTypeDescription" Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_MATERIAL_VH">
+        <Key>
+          <PropertyRef Name="Material"/>
+        </Key>
+        <Property Name="Material" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40"/>
+        <Property Name="UnitofMasure" Type="Edm.String" MaxLength="3"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="MaterialGroupDescription" Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_PLANT_VH">
+        <Key>
+          <PropertyRef Name="Plant"/>
+        </Key>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantDescription" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_PURCHASEGROUP_VH">
+        <Key>
+          <PropertyRef Name="PurchaseGroup"/>
+        </Key>
+        <Property Name="PurchaseGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchaseGroupName" Type="Edm.String" MaxLength="18"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_PURCHASEORG_VH">
+        <Key>
+          <PropertyRef Name="PurchaseOrg"/>
+        </Key>
+        <Property Name="PurchaseOrg" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PRA_STORAGELOCATION_VH">
+        <Key>
+          <PropertyRef Name="Plant"/>
+          <PropertyRef Name="StorageLocation"/>
+        </Key>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="StorageLocationDescription" Type="Edm.String" MaxLength="16"/>
+        <Property Name="PlantDescription" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PURCHASEGROUP_VH">
+        <Key>
+          <PropertyRef Name="Ekgrp"/>
+        </Key>
+        <Property Name="Ekgrp" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Eknam" Type="Edm.String" MaxLength="18"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_PURCHASEORG_VH">
+        <Key>
+          <PropertyRef Name="Ekorg"/>
+        </Key>
+        <Property Name="Ekorg" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Ekotx" Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+      <EntityType Name="ZC_AISP_VENDORDETAILS_VH">
+        <Key>
+          <PropertyRef Name="Lifnr"/>
+        </Key>
+        <Property Name="Lifnr" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="VendorName" Type="Edm.String" MaxLength="35"/>
+        <Property Name="City" Type="Edm.String" MaxLength="35"/>
+        <Property Name="PostalCode" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Street" Type="Edm.String" MaxLength="35"/>
+        <Property Name="Adrnr" Type="Edm.String" MaxLength="10"/>
+        <Property Name="VendorEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="VendorAccGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="SAP__Currencies">
+        <Key>
+          <PropertyRef Name="CurrencyCode"/>
+        </Key>
+        <Property Name="CurrencyCode" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ISOCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Text" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="DecimalPlaces" Type="Edm.Byte" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__UnitsOfMeasure">
+        <Key>
+          <PropertyRef Name="UnitCode"/>
+        </Key>
+        <Property Name="UnitCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ISOCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ExternalCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Text" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="DecimalPlaces" Type="Edm.Int32"/>
+      </EntityType>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="API_PURCHASEREQ_PROCESS_SRV" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="A_PurchaseReqnItemText" EntityType="API_PURCHASEREQ_PROCESS_SRV.A_PurchaseReqnItemText"/>
+        <EntitySet Name="A_PurchaseRequisitionHeader" EntityType="API_PURCHASEREQ_PROCESS_SRV.A_PurchaseRequisitionHeader">
+          <NavigationPropertyBinding Path="to_PurchaseReqnItem" Target="A_PurchaseRequisitionItem"/>
+        </EntitySet>
+        <EntitySet Name="A_PurchaseRequisitionItem" EntityType="API_PURCHASEREQ_PROCESS_SRV.A_PurchaseRequisitionItem">
+          <NavigationPropertyBinding Path="to_PurchaseReqn" Target="A_PurchaseRequisitionHeader"/>
+          <NavigationPropertyBinding Path="to_PurchaseReqnAcctAssgmt" Target="A_PurReqnAcctAssgmt"/>
+          <NavigationPropertyBinding Path="to_PurchaseReqnDeliveryAddress" Target="A_PurReqAddDelivery"/>
+          <NavigationPropertyBinding Path="to_PurchaseReqnItemText" Target="A_PurchaseReqnItemText"/>
+        </EntitySet>
+        <EntitySet Name="A_PurReqAddDelivery" EntityType="API_PURCHASEREQ_PROCESS_SRV.A_PurReqAddDelivery"/>
+        <EntitySet Name="A_PurReqnAcctAssgmt" EntityType="API_PURCHASEREQ_PROCESS_SRV.A_PurReqnAcctAssgmt"/>
+        <FunctionImport Name="Validate" Function="API_PURCHASEREQ_PROCESS_SRV.Validate"/>
+        <ActionImport Name="DiscardFromPurchasing" Action="API_PURCHASEREQ_PROCESS_SRV.DiscardFromPurchasing"/>
+        <ActionImport Name="EnableForPurchasing" Action="API_PURCHASEREQ_PROCESS_SRV.EnableForPurchasing"/>
+      </EntityContainer>
+      <EntityType Name="A_PurchaseReqnItemText">
+        <Key>
+          <PropertyRef Name="PurchaseRequisition"/>
+          <PropertyRef Name="PurchaseRequisitionItem"/>
+          <PropertyRef Name="DocumentText"/>
+          <PropertyRef Name="TechnicalObjectType"/>
+          <PropertyRef Name="Language"/>
+        </Key>
+        <Property Name="PurchaseRequisition" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseRequisitionItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="DocumentText" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="TechnicalObjectType" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="ArchObjectNumber" Type="Edm.String" MaxLength="70"/>
+        <Property Name="NoteDescription" Type="Edm.String"/>
+        <Property Name="FixedIndicator" Type="Edm.String" MaxLength="1"/>
+      </EntityType>
+      <EntityType Name="A_PurchaseRequisitionHeader">
+        <Key>
+          <PropertyRef Name="PurchaseRequisition"/>
+        </Key>
+        <Property Name="PurchaseRequisition" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseRequisitionType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurReqnDescription" Type="Edm.String" MaxLength="40"/>
+        <Property Name="SourceDetermination" Type="Edm.Boolean"/>
+        <Property Name="PurReqnDoOnlyValidation" Type="Edm.Boolean"/>
+        <NavigationProperty Name="to_PurchaseReqnItem" Type="Collection(API_PURCHASEREQ_PROCESS_SRV.A_PurchaseRequisitionItem)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="A_PurchaseRequisitionItem">
+        <Key>
+          <PropertyRef Name="PurchaseRequisition"/>
+          <PropertyRef Name="PurchaseRequisitionItem"/>
+        </Key>
+        <Property Name="PurchaseRequisition" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseRequisitionItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurReqnReleaseStatus" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PurchaseRequisitionType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingDocumentSubtype" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentItemCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchaseRequisitionItemText" Type="Edm.String" MaxLength="40"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="RequestedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="PurchaseRequisitionPrice" Type="Edm.Decimal" Precision="12" Scale="3"/>
+        <Property Name="PurReqnPriceQuantity" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="MaterialGoodsReceiptDuration" Type="Edm.Decimal" Precision="3" Scale="0"/>
+        <Property Name="ReleaseCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchaseRequisitionReleaseDate" Type="Edm.Date"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SourceOfSupplyIsAssigned" Type="Edm.Boolean"/>
+        <Property Name="SupplyingPlant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OrderedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <Property Name="ProcessingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ExternalApprovalStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingInfoRecord" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1"/>
+        <Property Name="FixedSupplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="RequisitionerName" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="PurReqCreationDate" Type="Edm.Date"/>
+        <Property Name="DeliveryAddressID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ManualDeliveryAddressID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurReqnItemCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="MaterialPlannedDeliveryDurn" Type="Edm.Decimal" Precision="3" Scale="0"/>
+        <Property Name="DelivDateCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="MultipleAcctAssgmtDistribution" Type="Edm.String" MaxLength="1"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurReqnSSPRequestor" Type="Edm.String" MaxLength="60"/>
+        <Property Name="PurReqnSSPAuthor" Type="Edm.String" MaxLength="12"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurReqnSourceOfSupplyType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchaseContractItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ConsumptionPosting" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurReqnOrigin" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurReqnSSPCatalog" Type="Edm.String" MaxLength="20"/>
+        <Property Name="PurReqnSSPCatalogItem" Type="Edm.String" MaxLength="40"/>
+        <Property Name="PurReqnSSPCrossCatalogItem" Type="Edm.Int32"/>
+        <Property Name="IsPurReqnBlocked" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemDeliveryAddressID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2"/>
+        <Property Name="IsClosed" Type="Edm.Boolean"/>
+        <Property Name="ReleaseIsNotCompleted" Type="Edm.Boolean"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PurchaseRequisitionStatus" Type="Edm.String" MaxLength="8"/>
+        <Property Name="ReleaseStrategy" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PerformancePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="PerformancePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="PurchaseOrderPriceType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="SupplierMaterialNumber" Type="Edm.String" MaxLength="35"/>
+        <Property Name="Batch" Type="Edm.String" MaxLength="10"/>
+        <Property Name="MaterialRevisionLevel" Type="Edm.String" MaxLength="2"/>
+        <Property Name="MinRemainingShelfLife" Type="Edm.Decimal" Precision="4" Scale="0"/>
+        <Property Name="ItemNetAmount" Type="Edm.Decimal" Precision="16" Scale="3"/>
+        <Property Name="GoodsReceiptIsExpected" Type="Edm.Boolean"/>
+        <Property Name="InvoiceIsExpected" Type="Edm.Boolean"/>
+        <Property Name="GoodsReceiptIsNonValuated" Type="Edm.Boolean"/>
+        <Property Name="RequirementTracking" Type="Edm.String" MaxLength="10"/>
+        <Property Name="MRPController" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PurchaseRequisitionIsFixed" Type="Edm.Boolean"/>
+        <Property Name="AddressID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="Reservation" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ExpectedOverallLimitAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="OverallLimitAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="PurContractForOverallLimit" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurContractItemForOverallLimit" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurReqnExternalReference" Type="Edm.String" MaxLength="35"/>
+        <Property Name="PurReqnItemExternalReference" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurReqnExternalSystemId" Type="Edm.String" MaxLength="60"/>
+        <Property Name="PurReqnExternalSystemType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurReqnTypeExternalReference" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurReqnProcessingType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurReqnProcessingDateTime" Type="Edm.String" MaxLength="14"/>
+        <Property Name="ProcmtHubBackendBusSyst" Type="Edm.String" MaxLength="60"/>
+        <Property Name="SSPAuthorExternalBPIdnNumber" Type="Edm.String" MaxLength="60"/>
+        <Property Name="SSPReqrUserId" Type="Edm.String" MaxLength="12"/>
+        <NavigationProperty Name="to_PurchaseReqn" Type="API_PURCHASEREQ_PROCESS_SRV.A_PurchaseRequisitionHeader"/>
+        <NavigationProperty Name="to_PurchaseReqnAcctAssgmt" Type="Collection(API_PURCHASEREQ_PROCESS_SRV.A_PurReqnAcctAssgmt)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="to_PurchaseReqnDeliveryAddress" Type="API_PURCHASEREQ_PROCESS_SRV.A_PurReqAddDelivery">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="to_PurchaseReqnItemText" Type="Collection(API_PURCHASEREQ_PROCESS_SRV.A_PurchaseReqnItemText)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="A_PurReqAddDelivery">
+        <Key>
+          <PropertyRef Name="PurchaseRequisition"/>
+          <PropertyRef Name="PurchaseRequisitionItem"/>
+        </Key>
+        <Property Name="PurchaseRequisition" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseRequisitionItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="AddressID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="AddressType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ManualDeliveryAddressID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ItemDeliveryAddressID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CareOfName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="AdditionalStreetSuffixName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CorrespondenceLanguage" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PrfrdCommMediumType" Type="Edm.String" MaxLength="3"/>
+        <Property Name="POBox" Type="Edm.String" MaxLength="10"/>
+        <Property Name="POBoxIsWithoutNumber" Type="Edm.Boolean"/>
+        <Property Name="POBoxPostalCode" Type="Edm.String" MaxLength="10"/>
+        <Property Name="POBoxLobbyName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="POBoxDeviatingCityName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="POBoxDeviatingRegion" Type="Edm.String" MaxLength="3"/>
+        <Property Name="POBoxDeviatingCountry" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DeliveryServiceTypeCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DeliveryServiceNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="AddressTimeZone" Type="Edm.String" MaxLength="6"/>
+        <Property Name="FullName" Type="Edm.String" MaxLength="80"/>
+        <Property Name="CityName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="District" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CityCode" Type="Edm.String" MaxLength="12"/>
+        <Property Name="HomeCityName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="PostalCode" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CompanyPostalCode" Type="Edm.String" MaxLength="10"/>
+        <Property Name="StreetName" Type="Edm.String" MaxLength="60"/>
+        <Property Name="StreetPrefixName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="AdditionalStreetPrefixName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="StreetSuffixName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="HouseNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="HouseNumberSupplementText" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Building" Type="Edm.String" MaxLength="20"/>
+        <Property Name="Floor" Type="Edm.String" MaxLength="10"/>
+        <Property Name="RoomNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Region" Type="Edm.String" MaxLength="3"/>
+        <Property Name="County" Type="Edm.String" MaxLength="40"/>
+        <Property Name="FormOfAddress" Type="Edm.String" MaxLength="4"/>
+        <Property Name="BusinessPartnerName1" Type="Edm.String" MaxLength="40"/>
+        <Property Name="BusinessPartnerName2" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Nation" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PhoneNumber" Type="Edm.String" MaxLength="30"/>
+        <Property Name="FaxNumber" Type="Edm.String" MaxLength="30"/>
+        <Property Name="SearchTerm1" Type="Edm.String" MaxLength="20"/>
+        <Property Name="StreetSearch" Type="Edm.String" MaxLength="25"/>
+        <Property Name="CitySearch" Type="Edm.String" MaxLength="25"/>
+        <Property Name="BusinessPartnerName3" Type="Edm.String" MaxLength="40"/>
+        <Property Name="BusinessPartnerName4" Type="Edm.String" MaxLength="40"/>
+        <Property Name="TaxJurisdiction" Type="Edm.String" MaxLength="15"/>
+        <Property Name="TransportZone" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Person" Type="Edm.String" MaxLength="10"/>
+        <Property Name="AddresseeFullName" Type="Edm.String" MaxLength="80"/>
+      </EntityType>
+      <EntityType Name="A_PurReqnAcctAssgmt">
+        <Key>
+          <PropertyRef Name="PurchaseRequisition"/>
+          <PropertyRef Name="PurchaseRequisitionItem"/>
+          <PropertyRef Name="PurchaseReqnAcctAssgmtNumber"/>
+        </Key>
+        <Property Name="PurchaseRequisition" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseRequisitionItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchaseReqnAcctAssgmtNumber" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="MasterFixedAsset" Type="Edm.String" MaxLength="12"/>
+        <Property Name="ProjectNetwork" Type="Edm.String" MaxLength="12"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="MultipleAcctAssgmtDistrPercent" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="PurReqnItemCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurReqnNetAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1"/>
+        <Property Name="CostElement" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="BusinessArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SDDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SalesOrder" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SalesDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="SalesOrderItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ScheduleLine" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SalesOrderScheduleLine" Type="Edm.String" MaxLength="4"/>
+        <Property Name="FixedAsset" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ProcessOrder" Type="Edm.String" MaxLength="12"/>
+        <Property Name="OrderID" Type="Edm.String" MaxLength="12"/>
+        <Property Name="UnloadingPointName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CostObject" Type="Edm.String" MaxLength="12"/>
+        <Property Name="ProfitabilitySegment" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProfitCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProjectNetworkInternalID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CommitmentItem" Type="Edm.String" MaxLength="24"/>
+        <Property Name="FundsCenter" Type="Edm.String" MaxLength="16"/>
+        <Property Name="Fund" Type="Edm.String" MaxLength="10"/>
+        <Property Name="FunctionalArea" Type="Edm.String" MaxLength="16"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <Property Name="GoodsRecipientName" Type="Edm.String" MaxLength="12"/>
+        <Property Name="RealEstateObject" Type="Edm.String" MaxLength="40"/>
+        <Property Name="NetworkActivityInternalID" Type="Edm.String" MaxLength="8"/>
+        <Property Name="PartnerAccountNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="JointVentureRecoveryCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SettlementReferenceDate" Type="Edm.Date"/>
+        <Property Name="OrderInternalID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="OrderIntBillOfOperationsItem" Type="Edm.String" MaxLength="8"/>
+        <Property Name="EarmarkedFundsDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CostCtrActivityType" Type="Edm.String" MaxLength="6"/>
+        <Property Name="BusinessProcess" Type="Edm.String" MaxLength="12"/>
+        <Property Name="GrantID" Type="Edm.String" MaxLength="20"/>
+        <Property Name="ValidityDate" Type="Edm.Date"/>
+        <Property Name="ChartOfAccounts" Type="Edm.String" MaxLength="4"/>
+        <Property Name="WBSElement" Type="Edm.String" MaxLength="24"/>
+        <Property Name="NetworkActivity" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchaseRequisitionType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+      </EntityType>
+      <ComplexType Name="ValidationMessages">
+        <Property Name="Type" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Id" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Number" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Message" Type="Edm.String" MaxLength="220" Nullable="false"/>
+        <Property Name="LogNo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="LogMsgNo" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="MessageV1" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="MessageV2" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="MessageV3" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="MessageV4" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="Parameter" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="Row" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="Field" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="System" Type="Edm.String" MaxLength="10" Nullable="false"/>
+      </ComplexType>
+      <ComplexType Name="Messages">
+        <Property Name="Type" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Id" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Number" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Message" Type="Edm.String" MaxLength="220" Nullable="false"/>
+        <Property Name="LogNo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="LogMsgNo" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="MessageV1" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="MessageV2" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="MessageV3" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="MessageV4" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="Parameter" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="Row" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="Field" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="System" Type="Edm.String" MaxLength="10" Nullable="false"/>
+      </ComplexType>
+      <Function Name="Validate" IsBound="false" IsComposable="false">
+        <Parameter Name="PurchaseRequisition" Type="Edm.String"/>
+        <ReturnType Type="Collection(API_PURCHASEREQ_PROCESS_SRV.ValidationMessages)" Nullable="true"/>
+      </Function>
+      <Action Name="DiscardFromPurchasing" IsBound="false">
+        <Parameter Name="PurchaseRequisition" Type="Edm.String"/>
+        <Parameter Name="PurchaseRequisitionItem" Type="Edm.String"/>
+        <ReturnType Type="Collection(API_PURCHASEREQ_PROCESS_SRV.Messages)" Nullable="true"/>
+      </Action>
+      <Action Name="EnableForPurchasing" IsBound="false">
+        <Parameter Name="PurchaseRequisition" Type="Edm.String"/>
+        <Parameter Name="PurchaseRequisitionItem" Type="Edm.String"/>
+        <ReturnType Type="Collection(API_PURCHASEREQ_PROCESS_SRV.Messages)" Nullable="true"/>
+      </Action>
+      <Annotations Target="API_PURCHASEREQ_PROCESS_SRV.Validate(Edm.String)/PurchaseRequisition">
+        <Annotation Term="Core.OptionalParameter">
+          <Record Type="Core.OptionalParameterType"/>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,98 @@
+
+
+#####
+GET https://port4004-workspaces-ws-gl2kp.ap10.applicationstudio.cloud.sap/odata/v4/my/purchaseRequests
+Content-Type: : "application/json"
+Cookie: "AMCV_227AC2D754DCAB340A4C98C6%40AdobeOrg=179643557%7CMCMID%7C85943132902837630412647102871148291196%7CMCAID%7CNONE%7CvVersion%7C5.5.0; dtCookie=v_4_srv_6_sn_95A8741C6C7170EBCF9A2D2196AB1645_perc_100000_ol_0_mul_1_app-3Acab67a9e1543df82_0; country=IN; s_plt=2.76; s_pltp=undefined; s_cc=true; workspaces-ws-gl2kp_WSR_SESSIONID=izN5dNSsssw8yEBDFQMbghyxFI/46jDUCbGQuwYQEXPfaX5rmovMjRFNbZ6zVm+QHsW0urbupNITOOvndrR+kQ==; s_sq=%5B%5BB%5D%5D; workspaces-ws-kuttd_WSR_SESSIONID=9v/BeSoIVxXkn8xUl6xRCQt0FCH8WYmixhZNlLieeaXCgf208okB+42kfylhqdW//RQkjeFbYglUCVHmok/A/A=="
+
+
+{
+  "RequestDate": "2025-09-14",
+  "PRType": [
+    {
+      "PRType": "PR001",
+      "Description": "Standard PR"
+    }
+  ],
+  "Requestor": "John Doe",
+  "Plant_ID": 1001,
+  "Phone": 9876543210,
+  "Email": "john.doe@example.com",
+  "Plant": [
+    {
+      "Plant": "PL001",
+      "Description": "Main Plant"
+    }
+  ],
+  "PurchaseGroup": [
+    {
+      "PurchaseGroupNo": "PG001",
+      "Description": "Main Purchase Group"
+    }
+  ],
+  "requestorRemarks": "Urgent request",
+  "to_Items": [
+    {
+      "ItemNo": 10,
+      "Material": [
+        {
+          "Material": "MAT001",
+          "Description": "Material One"
+        }
+      ],
+      "Description": "Material description here",
+      "UOM": [
+        {
+          "UOM": "EA",
+          "Description": "Each"
+        }
+      ],
+      "Quantity": 5,
+      "Sloc": [
+        {
+          "Sloc": "SL001",
+          "Description": "Storage Location 1"
+        }
+      ],
+      "AccountAssignment": [
+        {
+          "AccountAssignment": "AA001",
+          "Description": "Cost Center 001"
+        }
+      ],
+      "ExpectedDelDate": "2025-09-20"
+    },
+    {
+      "ItemNo": 20,
+      "Material": [
+        {
+          "Material": "MAT002",
+          "Description": "Material Two"
+        }
+      ],
+      "Description": "Another material",
+      "UOM": [
+        {
+          "UOM": "KG",
+          "Description": "Kilogram"
+        }
+      ],
+      "Quantity": 10,
+      "Sloc": [
+        {
+          "Sloc": "SL002",
+          "Description": "Storage Location 2"
+        }
+      ],
+      "AccountAssignment": [
+        {
+          "AccountAssignment": "AA002",
+          "Description": "Cost Center 002"
+        }
+      ],
+      "ExpectedDelDate": "2025-09-22"
+    }
+  ]
+}
+
+

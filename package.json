@@ -1,0 +1,73 @@
+{
+  "name": "Requestion",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^3",
+    "@sap-cloud-sdk/http-client": "^3",
+    "@sap-cloud-sdk/resilience": "^3",
+    "@sap/cds": "^9",
+    "@sap/cds-odata-v2-adapter-proxy": "^1.9.21",
+    "@sap/xssec": "^4",
+    "cors": "^2.8.5",
+    "express": "^4",
+    "mongodb": "^6.19.0",
+    "nodemailer": "^7.0.6",
+    "uuid": "^13.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.13.0",
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": ">=8",
+    "@sap/dev-cap-tools": "^1.31.0"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "server": {
+      "index": true
+    },
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "ZC_AISP_VALUEHELP_BND": {
+        "kind": "odata-v2",
+        "model": "srv/external/ZC_AISP_VALUEHELP_BND",
+        "credentials": {
+          "destination": "AIRDIT_HANA_S4P_CC",
+          "path": "/sap/opu/odata/sap/ZC_AISP_VALUEHELP_BND"
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "OP_API_PURCHASEREQ_PROCESS_SRV_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/OP_API_PURCHASEREQ_PROCESS_SRV_0001",
+        "credentials": {
+          "destination": "AIRDIT_HANA_S4P_CC",
+          "path": "/sap/opu/odata/sap/API_PURCHASEREQ_PROCESS_SRV"
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "API_PURCHASEREQ_PROCESS_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_PURCHASEREQ_PROCESS_SRV",
+        "credentials": {
+          "destination": "AIRDIT_HANA_S4P_CC",
+          "path": "/sap/opu/odata/sap/API_PURCHASEREQ_PROCESS_SRV"
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      }
+    }
+  }
+}
